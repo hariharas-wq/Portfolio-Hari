@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getContent, HOME, UI, type Lang } from "@/lib/i18n";
+import { getContent, HOME, PLAY, UI, type Lang } from "@/lib/i18n";
 import { openChat, scrollToId } from "@/lib/state";
 
 type Cmd = { id: string; label: string; hint: string; group: string; run: () => void };
@@ -25,6 +25,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   const commands: Cmd[] = useMemo(
     () => [
       { id: "ask", label: t.ask, hint: "AI", group: t.groups.assistant, run: () => openChat() },
+      { id: "play", label: t.playCmd, hint: "▶", group: t.groups.assistant, run: () => window.location.assign(PLAY[lang]) },
       ...sections.map((s) => ({ id: s.id, label: t.goto(s.label), hint: s.layer, group: t.groups.navigate, run: () => scrollToId(s.id) })),
       {
         id: "copy",
@@ -100,6 +101,10 @@ export default function Nav({ lang }: { lang: Lang }) {
           ))}
         </nav>
         <div className="nav__end">
+          <a className="nav__play mono" href={PLAY[lang]} aria-label={t.playAria}>
+            <span className="nav__play-icon" aria-hidden>▶</span>
+            <span>{t.play}</span>
+          </a>
           <div className="nav__lang mono" role="group" aria-label={t.groups.language}>
             {(["en", "ja"] as const).map((l) =>
               l === lang ? (

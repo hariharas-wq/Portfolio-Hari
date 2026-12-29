@@ -5,6 +5,7 @@ export type Lang = "en" | "ja";
 
 /** Page path for each language: English at /, Japanese at /ja. */
 export const HOME: Record<Lang, string> = { en: "/", ja: "/ja" };
+export const PLAY: Record<Lang, string> = { en: "/play", ja: "/ja/play" };
 
 export function getContent(lang: Lang) {
   const c = lang === "ja" ? ja : en;
@@ -98,6 +99,9 @@ export const UI = {
       linkedin: "Open LinkedIn",
       devto: "Read articles on dev.to",
       ieee: "Read IEEE paper",
+      play: "Play",
+      playAria: "Play Token Run: explore my profile as a game inside a language model",
+      playCmd: "Play the game: travel through an LLM",
       switchTo: "日本語で見る",
       switchAria: "このサイトを日本語で見る",
     },
@@ -217,6 +221,9 @@ export const UI = {
       linkedin: "LinkedInを開く",
       devto: "dev.to の記事を読む",
       ieee: "IEEE論文を読む",
+      play: "プレイ",
+      playAria: "トークン・ランをプレイ：言語モデルの中を旅するゲームでプロフィールを見る",
+      playCmd: "ゲームをプレイ：LLMの中を旅する",
       switchTo: "View in English",
       switchAria: "View this site in English",
     },
