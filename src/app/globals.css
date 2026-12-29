@@ -1676,6 +1676,62 @@ main,
   background: var(--bg-2);
   box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9);
 }
+/* Pinned to the board: the photo hangs from a pushpin and swings a little on hover */
+.portrait__frame {
+  transform-origin: 50% 0;
+  rotate: -1.6deg;
+  transition: rotate 0.9s var(--ease);
+}
+.portrait:hover .portrait__frame {
+  animation: pin-swing 1.6s var(--ease);
+  rotate: 0.8deg;
+}
+@keyframes pin-swing {
+  0% { rotate: -1.6deg; }
+  35% { rotate: 2.2deg; }
+  65% { rotate: -0.4deg; }
+  100% { rotate: 0.8deg; }
+}
+.portrait__pin {
+  position: absolute;
+  z-index: 6;
+  top: -16px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 6%, #ff8a98 20%, #f0506a 52%, #7a1428 92%);
+  box-shadow:
+    inset -2px -3px 6px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(255, 106, 128, 0.45);
+  pointer-events: none;
+}
+/* rim of the pin head */
+.portrait__pin::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+/* shadow the pin casts on the photo */
+.portrait__pin::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 12px;
+  top: 20px;
+  width: 30px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(5px);
+  rotate: 25deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait:hover .portrait__frame { animation: none; }
+}
 .portrait__frame img {
   display: block;
   width: 100%;

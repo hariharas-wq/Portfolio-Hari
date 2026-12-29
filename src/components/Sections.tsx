@@ -77,6 +77,7 @@ export function Hero({ lang }: P) {
         </div>
         </div>
         <figure className="portrait" data-hero-fade data-tilt>
+          <span className="portrait__pin" aria-hidden />
           <div className="portrait__frame">
             <Image
               src={portrait}
