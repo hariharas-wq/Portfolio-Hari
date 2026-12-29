@@ -18,6 +18,7 @@ export const profile = {
   email: "hariwork2907@gmail.com",
   linkedin: "https://www.linkedin.com/in/harihara-sudhan-sivakkumar-a75b551b1/",
   github: "https://github.com/hariharas-wq",
+  devto: "https://dev.to/hariharaswq",
   resume: "/Harihara-Sudhan-Sivakkumar-Resume.pdf", // file lives in /public; rename both together
   roles: ["Data Scientist", "ML Engineer", "LLM Builder", "Predictive Analyst"],
   tagline:
@@ -172,11 +173,14 @@ export type Project = {
   metrics: { value: string; label: string }[];
   tags: string[];
   link?: { label: string; href: string };
+  /** cover illustration in /public/projects, plus a description for screen readers */
+  image: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
   {
     title: "MedAssist — Medical LLM Chatbot",
+    image: { src: "/projects/medassist.svg", alt: "Illustration: chat bubbles grounded in a stack of medical documents" },
     period: "2024",
     blurb:
       "A contextual medical assistant on LLaMA 3 and LangChain that answers health questions, runs symptom checks and grounds responses in integrated medical databases and APIs.",
@@ -185,10 +189,11 @@ export const projects: Project[] = [
       { value: "RAG", label: "grounded answers" },
     ],
     tags: ["LangChain", "PyTorch", "Flask", "AWS SageMaker", "EC2"],
-    link: { label: "GitHub", href: "https://github.com/hariharas-wq" },
+    link: { label: "GitHub", href: "https://github.com/hariharas-wq/Medical-chatbot" },
   },
   {
     title: "Automotive Failure Prediction",
+    image: { src: "/projects/automotive.svg", alt: "Illustration: sensor signals with a highlighted anomaly spike and a gear" },
     period: "2024 — 2026",
     blurb:
       "Industrial ML for Denso: preprocessing car-part sensor streams and classifying likely failure causes so engineers can act before parts fail.",
@@ -200,6 +205,7 @@ export const projects: Project[] = [
   },
   {
     title: "Enterprise AI Copilot Benchmark",
+    image: { src: "/projects/benchmark.svg", alt: "Illustration: a code editor beside four scored benchmark bars" },
     period: "2024",
     blurb:
       "A structured evaluation of Copilot, Cody, Replit AI and Krugle for NTT TechnoCross: correctness, codebase reasoning, latency and security compliance, turned into adoption guidelines.",
@@ -211,6 +217,7 @@ export const projects: Project[] = [
   },
   {
     title: "Speech Emotion Recognition",
+    image: { src: "/projects/speech.svg", alt: "Illustration: a voice waveform turning into an MFCC heatmap and emotion classes" },
     period: "2022 — 2023",
     blurb:
       "A custom ensemble Transformer-BiLSTM network that reads emotion from raw voice using MFCC features. Published at an international IEEE conference.",
@@ -223,6 +230,7 @@ export const projects: Project[] = [
   },
   {
     title: "Driver Drowsiness Detection",
+    image: { src: "/projects/drowsiness.svg", alt: "Illustration: an eye tracked by facial landmarks with a fatigue alert" },
     period: "2021",
     blurb:
       "A real-time accident-prevention system that tracks eye and face state from a camera and fires alerts before a driver nods off.",
@@ -231,10 +239,11 @@ export const projects: Project[] = [
       { value: "8,000", label: "images curated" },
     ],
     tags: ["OpenCV", "Keras", "TensorFlow", "Flask", "NumPy"],
-    link: { label: "GitHub", href: "https://github.com/hariharas-wq" },
+    link: { label: "GitHub", href: "https://github.com/hariharas-wq/Driver-Drowsiness-System-Using-Open-CV-and-Keras" },
   },
   {
     title: "Harvestify — Crop Intelligence",
+    image: { src: "/projects/harvestify.svg", alt: "Illustration: crop field rows, a leaf and soil nutrient readings" },
     period: "2022",
     blurb:
       "An ML web app for farmers that recommends the best crop for a field from soil nutrients, weather and environmental conditions, built at Feynn Labs.",
@@ -243,8 +252,20 @@ export const projects: Project[] = [
       { value: "Web app", label: "for farmers" },
     ],
     tags: ["scikit-learn", "Feature Engineering", "Flask"],
+    link: { label: "GitHub", href: "https://github.com/hariharas-wq/harvestifarm" },
   },
 ];
+
+/** Articles on dev.to (https://dev.to/hariharaswq), newest first. */
+export const articles = [
+  { title: "AI vs Climate Change: How Data Science Is Becoming Earth's Secret Weapon", date: "Oct 2025", mins: 3, tags: ["datascience", "ai", "python"], href: "https://dev.to/hariharaswq/ai-vs-climate-change-how-data-science-is-becoming-earths-secret-weapon-3j16" },
+  { title: "Linear Algebra for AI: A Beginner-Friendly Guide with Real-World Examples", date: "Oct 2025", mins: 6, tags: ["ai", "datascience", "beginners"], href: "https://dev.to/hariharaswq/linear-algebra-for-ai-a-beginner-friendly-guide-with-real-world-examples-4flm" },
+  { title: "Generative AI and Personalized Experiences: From Chatbots to Recommendation Systems", date: "Jul 2024", mins: 7, tags: ["ai", "genai"], href: "https://dev.to/hariharaswq/generative-ai-and-personalized-experiences-from-chatbots-to-recommendation-systems-1o5o" },
+  { title: "Create LLM Powered Apps Using LangChain and OpenAI API", date: "May 2024", mins: 3, tags: ["llm", "langchain"], href: "https://dev.to/hariharaswq/create-llm-powered-apps-using-langchain-and-openai-api-5hfk" },
+  { title: "Elevating Model Performance with Optuna Hyperparameter Optimization", date: "Oct 2023", mins: 3, tags: ["machinelearning", "deeplearning"], href: "https://dev.to/hariharaswq/elevating-model-performance-with-optuna-hyperparameter-optimization-a-game-changer-88c" },
+  { title: "Understanding Different Algorithms for Facial Recognition", date: "Dec 2022", mins: 5, tags: ["deeplearning", "python"], href: "https://dev.to/hariharaswq/understanding-different-algorithms-for-facial-recognition-1egd" },
+];
+export const articleCount = 11;
 
 export const publication = {
   title: "An Ensemble Transformer Model for Speech Emotion Recognition",

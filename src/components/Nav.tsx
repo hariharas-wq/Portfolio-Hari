@@ -33,6 +33,7 @@ export default function Nav() {
       { id: "resume", label: "Download résumé", hint: "PDF", group: "Actions", run: () => window.open(profile.resume, "_blank") },
       { id: "gh", label: "Open GitHub", hint: "↗", group: "Links", run: () => window.open(profile.github, "_blank") },
       { id: "li", label: "Open LinkedIn", hint: "↗", group: "Links", run: () => window.open(profile.linkedin, "_blank") },
+      { id: "dev", label: "Read articles on dev.to", hint: "↗", group: "Links", run: () => window.open(profile.devto, "_blank") },
       { id: "ieee", label: "Read IEEE paper", hint: "↗", group: "Links", run: () => window.open("https://ieeexplore.ieee.org/document/10307561", "_blank") },
     ],
     []

@@ -9,6 +9,8 @@ import {
   skillGroups,
   stats,
   timeline,
+  articles,
+  articleCount,
 } from "@/lib/content";
 import Image from "next/image";
 import portrait from "@/assets/harihara.jpg";
@@ -216,6 +218,10 @@ export function Projects() {
         {projects.map((p, i) => (
           <article className="card glass" key={p.title} data-tilt data-cursor={p.link ? "Open" : undefined}>
             <div className="card__spot" />
+            <div className="card__media">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG art, nothing to optimise */}
+              <img src={p.image.src} alt={p.image.alt} width={640} height={360} loading="lazy" decoding="async" />
+            </div>
             <div className="card__top mono">
               <span className="card__idx">{String(i + 1).padStart(2, "0")}</span>
               <span>{p.period}</span>
@@ -272,6 +278,27 @@ export function Research() {
           <span className="mono card__link">Read the paper ↗</span>
         </div>
       </a>
+
+      <div className="writing" data-reveal>
+        <div className="writing__head">
+          <h3 className="writing__title">Writing</h3>
+          <a className="mono card__link writing__all" href={profile.devto} target="_blank" rel="noreferrer">
+            All {articleCount} articles on dev.to ↗
+          </a>
+        </div>
+        <ul className="writing__list">
+          {articles.map((a) => (
+            <li key={a.href}>
+              <a href={a.href} target="_blank" rel="noreferrer" data-cursor="Read">
+                <span className="mono writing__date">{a.date}</span>
+                <span className="writing__name">{a.title}</span>
+                <span className="mono writing__tags">{a.tags.map((t) => `#${t}`).join(" ")}</span>
+                <span className="mono writing__mins">{a.mins} min ↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -338,6 +365,7 @@ export function Contact() {
         <div className="contact__links mono">
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href={profile.devto} target="_blank" rel="noreferrer">dev.to ↗</a>
           <a href={profile.resume} target="_blank" rel="noreferrer">Résumé ↗</a>
           <AskButton className="contact__ask" question="How do I contact him?">Ask my AI ↗</AskButton>
         </div>

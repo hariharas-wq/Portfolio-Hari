@@ -1,5 +1,7 @@
 import {
   achievements,
+  articleCount,
+  articles,
   community,
   languages,
   profile,
@@ -19,7 +21,7 @@ export function profileDocument() {
   lines.push(`# ${profile.name}`);
   lines.push(`${profile.headline}. Based in ${profile.location}.${profile.availability ? ` ${profile.availability}.` : ""}`);
   lines.push(profile.tagline);
-  lines.push(`Email: ${profile.email} · LinkedIn: ${profile.linkedin} · GitHub: ${profile.github}`);
+  lines.push(`Email: ${profile.email} · LinkedIn: ${profile.linkedin} · GitHub: ${profile.github} · dev.to blog: ${profile.devto}`);
   lines.push("\n## Highlights");
   stats.forEach((s) => lines.push(`- ${s.prefix ?? ""}${s.value}${s.suffix ?? ""}: ${s.label}`));
   lines.push("\n## Experience and education");
@@ -39,6 +41,8 @@ export function profileDocument() {
   });
   lines.push("\n## Publication");
   lines.push(`${publication.title}. ${publication.authors}. ${publication.venue}, ${publication.date}. ${publication.href}`);
+  lines.push(`\n## Articles on dev.to (${articleCount} in total, latest shown)`);
+  articles.forEach((a) => lines.push(`- ${a.title} (${a.date}) ${a.href}`));
   lines.push("\n## Skills");
   skillGroups.forEach((g) => lines.push(`- ${g.name}: ${g.items.join(", ")}`));
   lines.push("\n## Languages");
@@ -91,7 +95,7 @@ const INTENTS: Intent[] = [
   {
     keys: ["contact", "email", "reach", "mail", "get in touch", "connect", "phone", "call"],
     answer: () =>
-      `The quickest way is email: [${profile.email}](mailto:${profile.email}). You can also find him on [LinkedIn](${profile.linkedin}) and [GitHub](${profile.github}).`,
+      `The quickest way is email: [${profile.email}](mailto:${profile.email}). You can also find him on [LinkedIn](${profile.linkedin}), [GitHub](${profile.github}) and [dev.to](${profile.devto}).`,
   },
   {
     weight: 0.5,
@@ -114,7 +118,7 @@ const INTENTS: Intent[] = [
     },
   },
   {
-    keys: ["turing", "writer", "writing", "articles", "blog", "content"],
+    keys: ["turing", "writer", "content writer", "technical writer", "content"],
     answer: () => {
       const t = find("turing");
       return `He's been a **Technical Content Writer at Turing.com** (${t.period}):\n${bullets(t.points)}`;
@@ -229,6 +233,13 @@ const INTENTS: Intent[] = [
   {
     keys: ["github", "code", "repo", "repositories"],
     answer: () => `His code lives on [GitHub](${profile.github}).`,
+  },
+  {
+    keys: ["dev to", "devto", "blog", "blogs", "article", "articles", "post", "posts", "writing", "writes", "tutorial"],
+    answer: () =>
+      `He writes about AI and data science on [dev.to](${profile.devto}): ${articleCount} articles so far. Recent ones:\n${bullets(
+        articles.slice(0, 4).map((a) => `[${a.title}](${a.href}) (${a.date})`),
+      )}\nHe's also a technical content writer for Turing.com.`,
   },
   {
     keys: ["linkedin"],
