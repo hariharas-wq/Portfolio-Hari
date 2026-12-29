@@ -30,6 +30,7 @@ export const UI = {
     hero: {
       eyebrow: "Melbourne,",
       eyebrowEm: "previously Tokyo",
+      kana: "",
       ask: "Ask my AI anything",
       begin: "Begin the journey ↓",
       tag: "HS-01 · subject",
@@ -148,6 +149,7 @@ export const UI = {
     hero: {
       eyebrow: "メルボルン在住、",
       eyebrowEm: "前職は日本",
+      kana: "ハリハラ・スダン・シヴァックマール",
       ask: "AIに何でも聞く",
       begin: "旅をはじめる ↓",
       tag: "HS-01 · 被験者",
@@ -206,7 +208,7 @@ export const UI = {
       none: (q: string) => `「${q}」に一致する項目はありません`,
       foot: ["↑↓ 移動", "↵ 選択", "esc 閉じる"],
       groups: { assistant: "アシスタント", navigate: "移動", actions: "操作", links: "リンク", language: "言語" },
-      ask: "AIアシスタントにハリについて聞く",
+      ask: "AIアシスタントにハリハラ・スダン・シヴァックマールについて聞く",
       goto: (s: string) => `${s}へ移動`,
       copy: "メールアドレスをコピー",
       copied: "メールアドレスをコピーしました",
@@ -219,9 +221,9 @@ export const UI = {
       switchAria: "View this site in English",
     },
     chat: {
-      greeting: "こんにちは、ハリハラの仕事を案内するAIガイドです。経歴、プロジェクト、研究、スキルについて何でも聞いてください。",
+      greeting: "こんにちは、ハリハラ・スダン・シヴァックマールの仕事を案内するAIガイドです。経歴、プロジェクト、研究、スキルについて何でも聞いてください。",
       orb: "AIに聞く",
-      orbAria: "AIアシスタントにハリについて聞く",
+      orbAria: "AIアシスタントにハリハラ・スダン・シヴァックマールについて聞く",
       dialog: "AIアシスタント",
       guide: "AIガイド",
       thinking: "考え中…",

@@ -671,6 +671,16 @@ main,
 @media (prefers-reduced-motion: reduce) {
   .hero__name .char { animation: none; }
 }
+/* katakana reading under the name on /ja */
+.hero__kana {
+  margin-top: 0.5em;
+  padding-left: 0.25em;
+  font-size: clamp(13px, 0.2em, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  color: var(--fg-2);
+}
 .hero__line--soft {
   color: var(--fg-2);
   opacity: 0.85;

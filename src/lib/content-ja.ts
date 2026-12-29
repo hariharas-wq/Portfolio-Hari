@@ -10,6 +10,7 @@ import type { Project, TimelineItem } from "./content";
 
 export const profile = {
   ...en.profile,
+  name: "ハリハラ・スダン・シヴァックマール",
   role: "データサイエンティスト",
   headline: "データサイエンティスト · 機械学習・予測分析",
   location: "オーストラリア・メルボルン",

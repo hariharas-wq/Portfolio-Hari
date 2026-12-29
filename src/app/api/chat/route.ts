@@ -32,7 +32,7 @@ ${profileDocument()}
 
 // Appended after the cached system prompt when the visitor is on the Japanese site (/ja).
 const JAPANESE = `The visitor is reading the Japanese version of the site. Reply in natural, polite Japanese (です・ます調), even if their message is in English.
-Write his name as ハリハラ. Keep company, product and technology names (Toyota → トヨタ, Denso → デンソー, NTT Data → NTTデータ; PyTorch, LangChain etc. as-is) in their usual Japanese business form.`;
+Write his name in katakana exactly as ハリハラ・スダン・シヴァックマール (never other spellings such as スーダン, シバクマール or シヴァクマール). After the first mention you may shorten it to ハリハラ. Keep company, product and technology names (Toyota → トヨタ, Denso → デンソー, NTT Data → NTTデータ; PyTorch, LangChain etc. as-is) in their usual Japanese business form.`;
 
 // Basic per-IP rate limit so a public deployment can't run up the bill.
 const hits = new Map<string, number[]>();
@@ -124,7 +124,7 @@ export async function POST(req: Request) {
         const final = await response.finalMessage();
         if (final.stop_reason === "refusal") {
           controller.enqueue(
-            encoder.encode(ja ? "その質問にはお答えできませんが、ハリハラの仕事についてならお話しできます。" : "I can't help with that one, but I'm happy to talk about Harihara's work."),
+            encoder.encode(ja ? "その質問にはお答えできませんが、ハリハラ・スダン・シヴァックマールの仕事についてならお話しできます。" : "I can't help with that one, but I'm happy to talk about Harihara's work."),
           );
         }
       } catch (error) {

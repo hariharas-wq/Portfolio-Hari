@@ -54,6 +54,7 @@ export function Hero({ lang }: P) {
         <h1 className="hero__name">
           <Split text={`${profile.first} ${profile.last}`} className="hero__line" />
           <Split text={profile.surname} className="hero__line hero__line--outline" />
+          {t.hero.kana && <span className="hero__kana" data-hero-fade>{t.hero.kana}</span>}
         </h1>
         <div className="hero__bottom">
           <p className="roles" data-hero-fade aria-label={profile.roles.join(", ")}>

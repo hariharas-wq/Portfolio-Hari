@@ -89,7 +89,7 @@ export async function geminiReply(system: string, turns: Turn[], ja = false): Pr
             encoder.encode(
               blocked
                 ? ja
-                  ? "その質問にはお答えできませんが、ハリハラの仕事についてならお話しできます。"
+                  ? "その質問にはお答えできませんが、ハリハラ・スダン・シヴァックマールの仕事についてならお話しできます。"
                   : "I can't help with that one, but I'm happy to talk about Harihara's work."
                 : ja
                   ? "すみません、うまく答えられませんでした。別の聞き方でお試しください。"
