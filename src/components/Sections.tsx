@@ -77,7 +77,31 @@ export function Hero({ lang }: P) {
         </div>
         </div>
         <figure className="portrait" data-hero-fade data-tilt>
-          <span className="portrait__pin" aria-hidden />
+          <svg className="portrait__pin" viewBox="0 0 24 44" aria-hidden>
+            <defs>
+              <linearGradient id="pin-red" x1="0" x2="1">
+                <stop offset="0" stopColor="#ff6b6b" />
+                <stop offset="0.35" stopColor="#e63946" />
+                <stop offset="1" stopColor="#8e1b25" />
+              </linearGradient>
+              <linearGradient id="pin-steel" x1="0" x2="1">
+                <stop offset="0" stopColor="#f4f6fa" />
+                <stop offset="0.5" stopColor="#b9c0cc" />
+                <stop offset="1" stopColor="#6b7280" />
+              </linearGradient>
+            </defs>
+            {/* needle */}
+            <path d="M11.2 25 h1.6 v13 L12 43 L11.2 38 Z" fill="url(#pin-steel)" />
+            {/* flared base */}
+            <path d="M5.5 22.2 h13 v1.6 c0 1.8 -13 1.8 -13 0 Z" fill="url(#pin-red)" />
+            <ellipse cx="12" cy="22.2" rx="6.5" ry="1.9" fill="#ff7b84" />
+            {/* waist */}
+            <path d="M8.6 9.5 L10.3 22 h3.4 L15.4 9.5 Z" fill="url(#pin-red)" />
+            {/* cap */}
+            <path d="M4.5 4 h15 v5 c0 2.2 -15 2.2 -15 0 Z" fill="url(#pin-red)" />
+            <ellipse cx="12" cy="4" rx="7.5" ry="2.4" fill="#ff8a8f" />
+            <ellipse cx="9.6" cy="3.6" rx="2.6" ry="0.8" fill="#fff" opacity="0.7" />
+          </svg>
           <div className="portrait__frame">
             <Image
               src={portrait}
