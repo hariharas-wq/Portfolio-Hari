@@ -17,33 +17,35 @@ import {
   Skills,
 } from "@/components/Sections";
 import SmoothScroll from "@/components/SmoothScroll";
+import type { Lang } from "@/lib/i18n";
 
-export default function Page() {
+/** The whole one-page site, in either language. */
+export default function Site({ lang }: { lang: Lang }) {
   return (
     <>
-      <Loader />
+      <Loader lang={lang} />
       <SceneLoader />
       <div className="grain" aria-hidden />
       <div className="vignette" aria-hidden />
       <SmoothScroll />
       <Cursor />
-      <Nav />
-      <Journey />
+      <Nav lang={lang} />
+      <Journey lang={lang} />
       <main>
-        <Hero />
-        <About />
+        <Hero lang={lang} />
+        <About lang={lang} />
         <Gate from="about" to="experience" />
-        <Experience />
+        <Experience lang={lang} />
         <Gate from="experience" to="work" />
-        <Projects />
-        <Research />
+        <Projects lang={lang} />
+        <Research lang={lang} />
         <Gate from="research" to="skills" />
-        <Skills />
-        <Achievements />
+        <Skills lang={lang} />
+        <Achievements lang={lang} />
         <Gate from="recognition" to="contact" />
-        <Contact />
+        <Contact lang={lang} />
       </main>
-      <Chat />
+      <Chat lang={lang} />
       <Animations />
     </>
   );

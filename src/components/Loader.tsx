@@ -3,16 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { scrollState } from "@/lib/state";
+import { UI, type Lang } from "@/lib/i18n";
 
-const BOOT = [
-  "initialising neural core",
-  "loading weights · 2 yrs enterprise AI · Japan",
-  "mounting embeddings · Toyota · Denso · NTT Data",
-  "calibrating latent space · Melbourne",
-  "forward pass ready",
-];
-
-export default function Loader() {
+export default function Loader({ lang }: { lang: Lang }) {
+  const t = UI[lang].loader;
+  const BOOT = t.boot;
   const [n, setN] = useState(0);
   const [done, setDone] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +52,7 @@ export default function Loader() {
     <div ref={ref} className="loader" role="status" aria-live="polite">
       <div className="loader__grid" />
       <div className="loader__top mono">
-        <span>HS · Neural Portfolio</span>
+        <span>{t.title}</span>
         <span>v3.0 · {new Date().getFullYear()}</span>
       </div>
       <div className="loader__mid">
@@ -75,7 +70,7 @@ export default function Loader() {
       </div>
       <div className="loader__bottom mono">
         <div className="loader__bar"><i style={{ transform: `scaleX(${n / 100})` }} /></div>
-        <span>{n < 100 ? "Booting the network" : "Entering latent space"}</span>
+        <span>{n < 100 ? t.booting : t.entering}</span>
       </div>
     </div>
   );

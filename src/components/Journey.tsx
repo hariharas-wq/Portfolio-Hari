@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { sections } from "@/lib/content";
+import { getContent, UI, type Lang } from "@/lib/i18n";
+
+const { sections } = getContent("en"); // layer names are shared by both languages
 import { scrollState, scrollToId } from "@/lib/state";
 
 /**
  * The page as a forward pass through a network: each section is a layer, and a
  * live readout shows depth and a training loss that falls as the visitor scrolls.
  */
-export default function Journey() {
+export default function Journey({ lang }: { lang: Lang }) {
+  const t = UI[lang].journey;
   const [active, setActive] = useState(0);
   const depth = useRef<HTMLSpanElement>(null);
   const loss = useRef<HTMLSpanElement>(null);
@@ -52,7 +55,7 @@ export default function Journey() {
 
   return (
     <>
-    <aside className={`journey mono ${sections[active]?.id === "work" ? "is-dim" : ""}`} aria-label="Page layers">
+    <aside className={`journey mono ${sections[active]?.id === "work" ? "is-dim" : ""}`} aria-label={t.aria}>
       <div className="journey__rail"><i ref={bar} /></div>
       <ol>
         {sections.map((s, i) => (
@@ -65,8 +68,8 @@ export default function Journey() {
         ))}
       </ol>
       <div className="journey__readout" aria-hidden>
-        <p>depth<span ref={depth}>000%</span></p>
-        <p>loss<span ref={loss}>2.3280</span></p>
+        <p>{t.depth}<span ref={depth}>000%</span></p>
+        <p>{t.loss}<span ref={loss}>2.3280</span></p>
       </div>
     </aside>
     </>

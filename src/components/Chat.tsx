@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { localAnswer, SUGGESTIONS } from "@/lib/knowledge";
+import { localAnswer } from "@/lib/knowledge";
+import { UI, type Lang } from "@/lib/i18n";
 import { speakable } from "@/lib/speech";
 
 // tiny silent clip, played synchronously on click to unlock audio on Safari/iOS
@@ -42,15 +43,10 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-export default function Chat() {
+export default function Chat({ lang }: { lang: Lang }) {
+  const t = UI[lang].chat;
   const [open, setOpen] = useState(false);
-  const [msgs, setMsgs] = useState<Msg[]>([
-    {
-      role: "assistant",
-      content:
-        "Hi, I'm the AI guide to Harihara's work. Ask me anything about his experience, projects, research or skills.",
-    },
-  ]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ role: "assistant", content: t.greeting }]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [mode, setMode] = useState<"unknown" | "claude" | "gemini" | "local">("unknown");
@@ -77,6 +73,7 @@ export default function Chat() {
   const browserSpeak = (text: string, i: number, run: number) => {
     if (!("speechSynthesis" in window)) return setVoice(null);
     const u = new SpeechSynthesisUtterance(speakable(text));
+    u.lang = lang === "ja" ? "ja-JP" : "en-US";
     u.rate = 1.03;
     u.onend = u.onerror = () => {
       if (voiceRun.current === run) setVoice(null);
@@ -159,7 +156,7 @@ export default function Chat() {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.slice(1) }),
+          body: JSON.stringify({ messages: history.slice(1), lang }),
         });
         if (res.status === 204) {
           apiOff.current = true;
@@ -184,7 +181,7 @@ export default function Chat() {
       setMode("local");
       await new Promise((r) => setTimeout(r, 350));
       const earlier = history.slice(0, -1).filter((m) => m.role === "user").map((m) => m.content);
-      await typeOut(localAnswer(question, earlier));
+      await typeOut(t.offline + localAnswer(question, earlier));
     }
     setBusy(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -231,31 +228,31 @@ export default function Chat() {
       <button
         className={`chat-orb ${open ? "is-hidden" : ""}`}
         onClick={() => setOpen(true)}
-        aria-label="Ask my AI assistant about Hari"
+        aria-label={t.orbAria}
         data-cursor="Ask"
       >
         <span className="chat-orb__core" aria-hidden />
-        <span className="chat-orb__label">Ask my AI</span>
+        <span className="chat-orb__label">{t.orb}</span>
       </button>
 
       <section
         className={`chat glass ${open ? "is-open" : ""}`}
         role="dialog"
         aria-modal="false"
-        aria-label="AI assistant"
+        aria-label={t.dialog}
         aria-hidden={!open}
         data-lenis-prevent
       >
         <header className="chat__head">
           <span className="chat__avatar" aria-hidden />
           <div>
-            <p className="chat__name">HS-1 <span>· AI guide</span></p>
+            <p className="chat__name">HS-1 <span>· {t.guide}</span></p>
             <p className="chat__status mono">
               <i />{" "}
-              {busy ? "thinking…" : mode === "claude" ? "online · Claude" : mode === "gemini" ? "online · Gemini" : mode === "local" ? "online · local index" : "online"}
+              {busy ? t.thinking : mode === "claude" ? `${t.online} · Claude` : mode === "gemini" ? `${t.online} · Gemini` : mode === "local" ? `${t.online} · ${t.local}` : t.online}
             </p>
           </div>
-          <button className="chat__close" onClick={() => setOpen(false)} aria-label="Close assistant" tabIndex={open ? 0 : -1}>
+          <button className="chat__close" onClick={() => setOpen(false)} aria-label={t.close} tabIndex={open ? 0 : -1}>
             ✕
           </button>
         </header>
@@ -263,25 +260,25 @@ export default function Chat() {
         <div className="chat__list" ref={list} aria-live="polite">
           {msgs.map((m, i) => (
             <div key={i} className={`chat__msg chat__msg--${m.role}`}>
-              {m.content ? <Rich text={m.content} /> : <span className="chat__dots" aria-label="Typing"><i /><i /><i /></span>}
+              {m.content ? <Rich text={m.content} /> : <span className="chat__dots" aria-label={t.typing}><i /><i /><i /></span>}
               {m.role === "assistant" && m.content && !(busy && i === msgs.length - 1) && (
                 <button
                   type="button"
                   className={`chat__listen ${voice?.i === i ? `is-${voice.s}` : ""}`}
                   onClick={() => listen(i, m.content)}
                   aria-pressed={voice?.i === i}
-                  aria-label={voice?.i === i ? "Stop reading this answer" : "Listen to this answer"}
+                  aria-label={voice?.i === i ? t.stopAria : t.listenAria}
                   tabIndex={open ? 0 : -1}
                 >
                   <span className="chat__eq" aria-hidden><i /><i /><i /><i /></span>
-                  {voice?.i === i ? (voice.s === "loading" ? "Loading…" : "Stop") : "Listen"}
+                  {voice?.i === i ? (voice.s === "loading" ? t.loading : t.stop) : t.listen}
                 </button>
               )}
             </div>
           ))}
           {fresh && (
             <div className="chat__chips">
-              {SUGGESTIONS.map((s) => (
+              {t.suggestions.map((s) => (
                 <button key={s} onClick={() => ask(s)} tabIndex={open ? 0 : -1}>{s}</button>
               ))}
             </div>
@@ -299,16 +296,16 @@ export default function Chat() {
             ref={field}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about his work…"
+            placeholder={t.placeholder}
             maxLength={400}
-            aria-label="Your question"
+            aria-label={t.question}
             tabIndex={open ? 0 : -1}
           />
-          <button type="submit" disabled={!input.trim() || busy} aria-label="Send" tabIndex={open ? 0 : -1}>
+          <button type="submit" disabled={!input.trim() || busy} aria-label={t.send} tabIndex={open ? 0 : -1}>
             ↑
           </button>
         </form>
-        <p className="chat__note mono">Answers come from this portfolio. For anything else, email him.</p>
+        <p className="chat__note mono">{t.note}</p>
       </section>
     </>
   );

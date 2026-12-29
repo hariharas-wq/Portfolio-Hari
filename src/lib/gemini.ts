@@ -14,7 +14,7 @@ type Turn = { role: "user" | "assistant"; content: string };
  * Streams a reply as plain text. Returns an error Response (502/503) if the
  * request fails up front, so the browser falls back to the local engine.
  */
-export async function geminiReply(system: string, turns: Turn[]): Promise<Response> {
+export async function geminiReply(system: string, turns: Turn[], ja = false): Promise<Response> {
   let res: Response | null = null;
   for (const [i, model] of MODELS.entries()) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
@@ -88,14 +88,18 @@ export async function geminiReply(system: string, turns: Turn[]): Promise<Respon
           controller.enqueue(
             encoder.encode(
               blocked
-                ? "I can't help with that one, but I'm happy to talk about Harihara's work."
-                : "Sorry, I couldn't come up with an answer. Try asking another way.",
+                ? ja
+                  ? "その質問にはお答えできませんが、ハリハラの仕事についてならお話しできます。"
+                  : "I can't help with that one, but I'm happy to talk about Harihara's work."
+                : ja
+                  ? "すみません、うまく答えられませんでした。別の聞き方でお試しください。"
+                  : "Sorry, I couldn't come up with an answer. Try asking another way.",
             ),
           );
         }
       } catch (error) {
         console.error("Gemini stream failed:", error);
-        controller.enqueue(encoder.encode(" … sorry, my connection dropped. Please ask again."));
+        controller.enqueue(encoder.encode(ja ? " … 接続が切れました。もう一度お試しください。" : " … sorry, my connection dropped. Please ask again."));
       } finally {
         controller.close();
       }

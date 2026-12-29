@@ -7,7 +7,7 @@ export function speakable(md: string, max = 1200) {
     .replace(/^•\s*/gm, "") // bullets
     .replace(/[·|]/g, ",")
     .replace(/\s*\n+\s*/g, ". ")
-    .replace(/([.!?:])\s*\./g, "$1")
+    .replace(/([.!?:。！？：])\s*\./g, "$1")
     .replace(/\s{2,}/g, " ")
     .trim()
     .slice(0, max);

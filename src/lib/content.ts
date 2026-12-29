@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file to update the site.
 //  The AI assistant (Chat) answers from this file too, so keep it true.
+//  The Japanese site (/ja) is in content-ja.ts: update it alongside this file.
 //  TODO: point the project GitHub links at the specific repos.
 // ─────────────────────────────────────────────────────────────
 

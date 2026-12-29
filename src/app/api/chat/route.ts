@@ -30,6 +30,10 @@ Rules:
 ${profileDocument()}
 </profile>`;
 
+// Appended after the cached system prompt when the visitor is on the Japanese site (/ja).
+const JAPANESE = `The visitor is reading the Japanese version of the site. Reply in natural, polite Japanese (です・ます調), even if their message is in English.
+Write his name as ハリハラ. Keep company, product and technology names (Toyota → トヨタ, Denso → デンソー, NTT Data → NTTデータ; PyTorch, LangChain etc. as-is) in their usual Japanese business form.`;
+
 // Basic per-IP rate limit so a public deployment can't run up the bill.
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -54,7 +58,7 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (limited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
 
-  let body: { messages?: Turn[] };
+  let body: { messages?: Turn[]; lang?: string };
   try {
     body = await req.json();
   } catch {
@@ -70,8 +74,10 @@ export async function POST(req: Request) {
     return Response.json({ error: "bad_request" }, { status: 400 });
   }
 
+  const ja = body.lang === "ja";
+
   if (process.env.GEMINI_API_KEY) {
-    return geminiReply(SYSTEM, messages as Turn[]);
+    return geminiReply(ja ? `${SYSTEM}\n\n${JAPANESE}` : SYSTEM, messages as Turn[], ja);
   }
 
   const client = new Anthropic();
@@ -85,7 +91,10 @@ export async function POST(req: Request) {
     // on a policy decline, the API retries on a fallback model in the same call
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
-    system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+    system: [
+      { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
+      ...(ja ? [{ type: "text" as const, text: JAPANESE }] : []),
+    ],
     messages,
   });
 
@@ -114,11 +123,13 @@ export async function POST(req: Request) {
         for (let next = await events.next(); !next.done; next = await events.next()) emit(next.value);
         const final = await response.finalMessage();
         if (final.stop_reason === "refusal") {
-          controller.enqueue(encoder.encode("I can't help with that one, but I'm happy to talk about Harihara's work."));
+          controller.enqueue(
+            encoder.encode(ja ? "その質問にはお答えできませんが、ハリハラの仕事についてならお話しできます。" : "I can't help with that one, but I'm happy to talk about Harihara's work."),
+          );
         }
       } catch (error) {
         console.error("Chat stream failed:", error);
-        controller.enqueue(encoder.encode(" … sorry, my connection dropped. Please ask again."));
+        controller.enqueue(encoder.encode(ja ? " … 接続が切れました。もう一度お試しください。" : " … sorry, my connection dropped. Please ask again."));
       } finally {
         controller.close();
       }

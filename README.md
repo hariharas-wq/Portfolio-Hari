@@ -9,6 +9,8 @@ Next.js 15 · TypeScript · React Three Fiber · custom GLSL shaders · GSAP Scr
 ## Edit content
 Everything (text, projects, links, skills, awards) is in `src/lib/content.ts`.
 The AI assistant answers from the same file, so it stays in sync automatically.
+The Japanese site at `/ja` uses `src/lib/content-ja.ts` (same items, same order) plus the interface
+text in `src/lib/i18n.ts`. When you change content.ts, update content-ja.ts too.
 Your résumé is `public/Harihara-Sudhan-Sivakkumar-Resume.pdf` (linked from `profile.resume` in content.ts).
 
 ## The AI assistant ("Ask my AI")
