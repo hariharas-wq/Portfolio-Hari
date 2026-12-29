@@ -221,10 +221,8 @@ export function Projects() {
             <div className="card__media">
               {/* eslint-disable-next-line @next/next/no-img-element -- static SVG art, nothing to optimise */}
               <img src={p.image.src} alt={p.image.alt} width={640} height={360} loading="lazy" decoding="async" />
-            </div>
-            <div className="card__top mono">
-              <span className="card__idx">{String(i + 1).padStart(2, "0")}</span>
-              <span>{p.period}</span>
+              <span className="card__chip mono card__idx">{String(i + 1).padStart(2, "0")}</span>
+              <span className="card__chip card__chip--end mono">{p.period}</span>
             </div>
             <h3 className="card__title">{p.title}</h3>
             <p className="card__blurb">{p.blurb}</p>
@@ -236,14 +234,16 @@ export function Projects() {
                 </div>
               ))}
             </div>
-            <div className="tags">
-              {p.tags.map((t) => <span key={t} className="tag mono">{t}</span>)}
+            <div className="card__foot">
+              <div className="tags">
+                {p.tags.map((t) => <span key={t} className="tag mono">{t}</span>)}
+              </div>
+              {p.link && (
+                <a className="card__link mono" href={p.link.href} target="_blank" rel="noreferrer">
+                  {p.link.label} <span aria-hidden>↗</span>
+                </a>
+              )}
             </div>
-            {p.link && (
-              <a className="card__link mono" href={p.link.href} target="_blank" rel="noreferrer">
-                {p.link.label} <span aria-hidden>↗</span>
-              </a>
-            )}
           </article>
         ))}
         <div className="card card--end glass">
