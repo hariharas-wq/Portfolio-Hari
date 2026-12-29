@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.next-check
+.vercel
+
+# local secrets
+.env*.local
+.env
