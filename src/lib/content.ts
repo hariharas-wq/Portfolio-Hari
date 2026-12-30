@@ -308,5 +308,6 @@ export const sections = [
   { id: "research", label: "Research", layer: "Decoder", nav: true },
   { id: "skills", label: "Skills", layer: "Weights", nav: true },
   { id: "recognition", label: "Recognition", layer: "Activation", nav: false },
+  { id: "fit", label: "Fit check", layer: "Logits", nav: true },
   { id: "contact", label: "Contact", layer: "Output", nav: true },
 ];

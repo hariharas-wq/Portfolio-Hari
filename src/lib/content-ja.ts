@@ -269,6 +269,7 @@ const SECTION_JA: Record<string, string> = {
   research: "研究",
   skills: "スキル",
   recognition: "受賞・実績",
+  fit: "適合チェック",
   contact: "連絡先",
 };
 export const sections = en.sections.map((s) => ({ ...s, label: SECTION_JA[s.id] ?? s.label }));

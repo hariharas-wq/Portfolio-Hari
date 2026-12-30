@@ -10,6 +10,7 @@ import {
   Achievements,
   Contact,
   Experience,
+  Fit,
   Gate,
   Hero,
   Projects,
@@ -42,7 +43,8 @@ export default function Site({ lang }: { lang: Lang }) {
         <Gate from="research" to="skills" />
         <Skills lang={lang} />
         <Achievements lang={lang} />
-        <Gate from="recognition" to="contact" />
+        <Fit lang={lang} />
+        <Gate from="fit" to="contact" />
         <Contact lang={lang} />
       </main>
       <Chat lang={lang} />

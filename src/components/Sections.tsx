@@ -2,7 +2,9 @@ import { getContent, UI, type Lang } from "@/lib/i18n";
 import Image from "next/image";
 import portrait from "@/assets/harihara.jpg";
 import AskButton, { TravelButton } from "./AskButton";
+import FitCheck from "./FitCheck";
 import LocalTime from "./LocalTime";
+import SpecDemo from "./SpecDemo";
 import Split from "./Split";
 
 type P = { lang: Lang };
@@ -283,6 +285,11 @@ export function Research({ lang }: P) {
   return (
     <section id="research" className="section research">
       <Label id="research">{t.research.label}</Label>
+      <div className="spec-block">
+        <h2 className="spec__title" data-reveal>{t.spec.title}</h2>
+        <p className="spec__intro" data-reveal>{t.spec.intro}</p>
+        <SpecDemo lang={lang} />
+      </div>
       <a className="paper glass" href={publication.href} target="_blank" rel="noreferrer" data-reveal data-tilt data-cursor="Read">
         <div className="paper__wave" aria-hidden>
           {BARS.map((h, i) => (
@@ -365,6 +372,18 @@ export function Achievements({ lang }: P) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+export function Fit({ lang }: P) {
+  const t = UI[lang].fit;
+  return (
+    <section id="fit" className="section fit">
+      <Label id="fit">{t.label}</Label>
+      <h2 className="fit__heading" data-reveal>{t.heading}</h2>
+      <p className="fit__intro" data-reveal>{t.intro}</p>
+      <FitCheck lang={lang} />
     </section>
   );
 }

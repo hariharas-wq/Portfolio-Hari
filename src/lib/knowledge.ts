@@ -43,6 +43,9 @@ export function profileDocument() {
   lines.push(`${publication.title}. ${publication.authors}. ${publication.venue}, ${publication.date}. ${publication.href}`);
   lines.push(`\n## Articles on dev.to (${articleCount} in total, latest shown)`);
   articles.forEach((a) => lines.push(`- ${a.title} (${a.date}) ${a.href}`));
+  lines.push("\n## On this website");
+  lines.push("- Research section: a speculative decoding demo replaying real recorded runs (SmolLM2-1.7B with SmolLM2-135M drafting, on a laptop CPU).");
+  lines.push("- Fit check section: paste a job description to compare it with this profile, requirement by requirement.");
   lines.push("\n## Skills");
   skillGroups.forEach((g) => lines.push(`- ${g.name}: ${g.items.join(", ")}`));
   lines.push("\n## Languages");

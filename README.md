@@ -26,10 +26,10 @@ It works in three modes:
   the API fails, it falls back to local mode by itself. It's rate limited to 20 questions per
   visitor per 10 minutes. Get a key at https://console.anthropic.com.
 
-## The game ("Play")
-The ▶ Play button opens *Token Run* at `/play` (`/ja/play` in Japanese): a short game where the
-visitor travels through a language model as a token. Its text and quiz rounds live in `src/lib/game.ts`;
-the code is in `src/components/game/` (the animated character is `Avatar.tsx`).
+## Speculative decoding demo and fit check
+The demo in Research (`src/components/SpecDemo.tsx`) replays measured runs from `public/speculative.json`.
+To record new ones, follow the notes at the top of `scripts/record-speculative.mjs`.
+The fit check (`src/components/FitCheck.tsx`, `src/app/api/fit/route.ts`) needs `GEMINI_API_KEY`.
 
 ## Deploy (free)
 Push to GitHub, then import the repo at https://vercel.com/new. No configuration needed.

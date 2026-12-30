@@ -110,3 +110,32 @@ export async function geminiReply(system: string, turns: Turn[], ja = false): Pr
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Chat-Provider": "gemini" },
   });
 }
+
+/** One-shot structured reply: resolves to the parsed JSON, or the HTTP status to report when it fails. */
+export async function geminiJson(system: string, text: string, schema: object): Promise<{ data: unknown } | { status: 502 | 503 }> {
+  let busy = false;
+  for (const model of MODELS) {
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+        signal: AbortSignal.timeout(25_000),
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text }] }],
+          generationConfig: { maxOutputTokens: 4000, temperature: 0.2, responseMimeType: "application/json", responseSchema: schema },
+        }),
+      });
+      if (res.ok) {
+        const body = await res.json();
+        const parts: { text?: string; thought?: boolean }[] = body.candidates?.[0]?.content?.parts ?? [];
+        return { data: JSON.parse(parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("")) };
+      }
+      busy = res.status === 429 || res.status === 503;
+      console.error(`Gemini API error ${res.status} (${model}):`, (await res.text().catch(() => "")).slice(0, 300));
+    } catch (error) {
+      console.error(`Gemini JSON request failed (${model}):`, error);
+    }
+  }
+  return { status: busy ? 503 : 502 };
+}
