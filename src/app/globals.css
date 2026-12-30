@@ -525,8 +525,8 @@ main,
   overflow: hidden;
   /* breathing room so the reveal mask never clips glyph edges or
      outline strokes (tight letter-spacing pushes the last letter out) */
-  padding: 0.06em 0.12em 0.08em 0.04em;
-  margin: -0.06em -0.12em -0.08em -0.04em;
+  padding: 0.06em 0.12em 0.26em 0.04em; /* bottom: descenders like the italic g */
+  margin: -0.06em -0.12em -0.26em -0.04em;
   vertical-align: top;
 }
 .char {
