@@ -3,8 +3,9 @@
 //   SmolLM2-1.7B-Instruct: tokenizer*.json, config.json, onnx/model_q4.onnx as big/model.onnx
 //   SmolLM2-135M-Instruct: tokenizer*.json, config.json, onnx/model_q4.onnx as small/model_q4.onnx
 // Run "node record-speculative.mjs full" there on an idle machine, then pack-speculative.mjs.
+// "drafter" times the small model alone next to the large one and prints how many times faster it is.
 // Records real greedy decoding runs: the target alone, and target + draft (speculative decoding).
-// usage: node record.mjs <smoke|full> [draftFile]
+// usage: node record-speculative.mjs <smoke|full|drafter> [draftFile]
 import ort from "onnxruntime-node";
 import { AutoTokenizer, env } from "@huggingface/transformers";
 import fs from "node:fs";
@@ -127,6 +128,26 @@ const [big, small] = [await Model.load("big/model.onnx", "big/config.json"), awa
 console.log("loaded", ((now() - t) / 1000).toFixed(1) + "s", "eos", eos, "draft", draftFile);
 
 big.reset(); for (let i = 0; i < 6; i++) await big.run([1, 2, 3, 4]); // warm-up, discarded
+
+if (mode === "drafter") {
+  // The small model writing its own text, timed exactly like the large one alone. The machine's speed
+  // varies between sessions (battery, background work), so use the ratio, not the raw tokens/s.
+  const saved = JSON.parse(fs.readFileSync("full.json", "utf8"));
+  small.reset(); for (let i = 0; i < 6; i++) await small.run([1, 2, 3, 4]);
+  const check = saved.map(() => Infinity);
+  for (const e of saved) delete e.small;
+  for (let pass = 0; pass < 3; pass++)
+    for (const [i, e] of saved.entries()) {
+      const b = await baseline(big, e.ids);
+      check[i] = Math.min(check[i], b.ms.at(-1));
+      const s = await baseline(small, e.ids);
+      if (!e.small || s.ms.at(-1) < e.small.ms.at(-1)) e.small = s;
+    }
+  for (const [i, e] of saved.entries())
+    console.log(e.id, "large", (check[i] / e.base.ms.at(-1)).toFixed(3) + "x its saved time;", "small", (((e.small.out.length - 1) / e.small.ms.at(-1)) / ((e.base.out.length - 1) / check[i])).toFixed(1) + "x the large model over", e.small.out.length, "tokens:", JSON.stringify(tok.decode(e.small.out)));
+  process.exit(0);
+}
+
 const PASSES = mode === "smoke" ? 1 : 3;
 const list = mode === "smoke" ? PROMPTS.slice(0, 1) : PROMPTS;
 const result = list.map((p) => {

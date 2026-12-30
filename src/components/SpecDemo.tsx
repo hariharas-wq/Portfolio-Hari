@@ -140,6 +140,9 @@ export default function SpecDemo({ lang }: { lang: Lang }) {
               <footer>{t.accepted(accepted, drafted)}</footer>
             </section>
           </div>
+          <p className="spec__small">
+            <span>{t.small}</span> <strong>{t.smallRate}</strong> <span>{t.smallNote}</span>
+          </p>
           <p className="spec__key">
             <mark>{t.keyAccepted}</mark> <del>{t.keyRejected}</del> <span>{t.keyTarget}</span>
           </p>

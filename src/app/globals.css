@@ -2733,6 +2733,21 @@ html:lang(ja) .mono {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.spec__small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--fg-2);
+}
+.spec__small strong {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
 .spec__key {
   display: flex;
   flex-wrap: wrap;
@@ -2761,6 +2776,7 @@ html:lang(ja) .mono {
   .spec__panes { grid-template-columns: minmax(0, 1fr); }
   .spec__panes section + section { border-left: 0; border-top: 1px solid var(--line-2); }
   .spec__replay { margin-left: 0; }
+  .spec__panes header { flex-direction: column; gap: 2px; }
 }
 /* results are for reading: keep the particles behind a near-solid panel */
 .fit__out {
