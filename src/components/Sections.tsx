@@ -1,4 +1,4 @@
-import { getContent, UI, type Lang } from "@/lib/i18n";
+import { getContent, HOME, UI, type Lang } from "@/lib/i18n";
 import Image from "next/image";
 import portrait from "@/assets/harihara.jpg";
 import AskButton, { TravelButton } from "./AskButton";
@@ -257,6 +257,11 @@ export function Projects({ lang }: P) {
               <div className="tags">
                 {p.tags.map((g) => <span key={g} className="tag mono">{g}</span>)}
               </div>
+              {p.caseStudy && (
+                <a className="card__link mono" href={`${HOME[lang].replace(/\/$/, "")}/work/${p.caseStudy}`}>
+                  {t.cases.read} <span aria-hidden>→</span>
+                </a>
+              )}
               {p.link && (
                 <a className="card__link mono" href={p.link.href} target="_blank" rel="noreferrer">
                   {p.link.label} <span aria-hidden>↗</span>

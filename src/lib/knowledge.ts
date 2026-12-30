@@ -11,6 +11,7 @@ import {
   stats,
   timeline,
 } from "./content";
+import { CASE_SLUGS, CASES } from "./cases";
 
 /**
  * Everything the assistant knows, as plain text. Used as the LLM's grounding and
@@ -43,6 +44,12 @@ export function profileDocument() {
   lines.push(`${publication.title}. ${publication.authors}. ${publication.venue}, ${publication.date}. ${publication.href}`);
   lines.push(`\n## Articles on dev.to (${articleCount} in total, latest shown)`);
   articles.forEach((a) => lines.push(`- ${a.title} (${a.date}) ${a.href}`));
+  lines.push("\n## Case studies");
+  CASE_SLUGS.forEach((slug) => {
+    const c = CASES.en[slug];
+    lines.push(`### ${c.title} (${c.context}) /work/${slug}`);
+    c.sections.forEach((s) => lines.push(`- ${s.heading}: ${s.text.join(" ")}${s.table ? ` ${s.table.rows.map((r) => r.join(": ")).join("; ")}.` : ""}`));
+  });
   lines.push("\n## On this website");
   lines.push("- Research section: a speculative decoding demo replaying real recorded runs (SmolLM2-1.7B with SmolLM2-135M drafting, on a laptop CPU).");
   lines.push("- Fit check section: paste a job description to compare it with this profile, requirement by requirement.");

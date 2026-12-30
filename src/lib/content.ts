@@ -174,6 +174,8 @@ export type Project = {
   metrics: { value: string; label: string }[];
   tags: string[];
   link?: { label: string; href: string };
+  /** slug of a case study in cases.ts */
+  caseStudy?: string;
   /** cover illustration in /public/projects, plus a description for screen readers */
   image: { src: string; alt: string };
 };
@@ -194,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     title: "Automotive Failure Prediction",
+    caseStudy: "denso-fault-prediction",
     image: { src: "/projects/automotive.svg", alt: "Illustration: sensor signals with a highlighted anomaly spike and a gear" },
     period: "2024 — 2026",
     blurb:
@@ -206,6 +209,7 @@ export const projects: Project[] = [
   },
   {
     title: "Enterprise AI Copilot Benchmark",
+    caseStudy: "ai-assistant-benchmark",
     image: { src: "/projects/benchmark.svg", alt: "Illustration: a code editor beside four scored benchmark bars" },
     period: "2024",
     blurb:

@@ -68,6 +68,7 @@ export const UI = {
       min: "min",
     },
     skills: { label: "Toolkit", heading: "The stack behind the models" },
+    cases: { read: "Read the case study", next: "Next case study" },
     spec: {
       title: "Speculative decoding, running side by side",
       intro: "Large models write one token at a time, which is slow. In speculative decoding, a small model drafts a few tokens ahead and the large one checks them all in a single pass. Good guesses are kept, wrong ones are thrown away, and the large model still has the final say. It's one of the methods I study in my research on distributed inference.",
@@ -229,6 +230,7 @@ export const UI = {
       min: "分",
     },
     skills: { label: "スキル", heading: "モデルを支える技術" },
+    cases: { read: "事例を読む", next: "次の事例" },
     spec: {
       title: "投機的デコーディングを並べて比較",
       intro: "大規模なモデルは1トークンずつ文章を生成するため、時間がかかります。投機的デコーディングでは、小さなモデルが数トークン先まで下書きし、大きなモデルがそれを1回の計算でまとめて確認します。合っていれば採用し、違っていれば破棄するので、最終的な判断は常に大きなモデルが行います。分散推論の研究で取り組んでいる手法の一つです。",

@@ -26,6 +26,9 @@ It works in three modes:
   the API fails, it falls back to local mode by itself. It's rate limited to 20 questions per
   visitor per 10 minutes. Get a key at https://console.anthropic.com.
 
+## Case studies
+The text for `/work/...` and `/ja/work/...` is in `src/lib/cases.ts`; a project card links to one through its `caseStudy` field.
+
 ## Speculative decoding demo and fit check
 The demo in Research (`src/components/SpecDemo.tsx`) replays measured runs from `public/speculative.json`.
 To record new ones, follow the notes at the top of `scripts/record-speculative.mjs`.
